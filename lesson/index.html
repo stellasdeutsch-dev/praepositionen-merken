@@ -388,6 +388,81 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
+<style data-polish>
+/* phone first: a folded paper map, printed tiles, photos as district stickers */
+:root{--mute:#626262;--pap:url(../media/tx-paper.webp);--dots:url(../media/tx-dots.webp);--out:cubic-bezier(.22,1,.36,1)}
+.small{font-size:15px}.legend span,.ex small,.home2 p,.sgn .board small,.tl p,.mbtn small,.sp .stl,.status-legend,.waltz .bar p,.mode span{font-size:13.5px}
+.eyebrow,.sw-cream{font-size:12.5px;letter-spacing:.08em}.sp p,.ex,.bs-ru,.co-list li,.bs-side li,.fn p,.pair p{font-size:15px}
+.qn{font-size:12.5px}.case-chip,.fno{font-size:13px}
+.h1,.h2{text-wrap:balance}
+/* ink on coral instead of white: readable */
+.sw-coral,.sw-coral p{color:#2A0B06}.btn.coral{color:#2A0B06}
+/* touch */
+.btn{min-height:52px;transition:scale .18s var(--out),translate .18s var(--out)}
+.pill{min-height:44px;padding:9px 15px}
+.say{width:46px;height:46px;font-size:17px}.tbtn{width:48px;height:48px}
+.preps button{min-height:46px;padding:9px 15px;font-size:15px}.mbtn{min-height:60px}
+.qo button{min-height:54px}
+.mbtn:active,.preps button:active,.qo button:active,.tbtn:active,.legend a:active{scale:.97}
+:where(a,button,[tabindex]):focus-visible{outline:3px solid #1E5BD6;outline-offset:3px}
+@media (hover:hover){.btn:hover{translate:0 -2px}.say:hover{background:var(--akk)}.legend a{transition:background .2s,padding .25s var(--out)}.legend a:hover{background:var(--cream);padding-inline:10px}.preps button:hover,.qo button:not(:disabled):hover{background:var(--cream)}}
+/* printed surfaces */
+.sw-cream,.sw-cream2,.waltz,.pair,.tl{background:var(--pap) 0 0/256px,var(--cream)}
+.sw-lilac,.outro{background:var(--pap) 0 0/256px,var(--lilac)}
+.sw-navy{background:var(--pap) 0 0/256px,var(--navy)}
+.sw-coral{background:var(--dots) 0 0/9px,var(--coral)}
+.zel{background:var(--pap) 0 0/256px,var(--grey)}.zel::after{background:var(--dots) 0 0/9px,var(--violet)}
+.town-card,.room-out,.home2 div,#qz{background:var(--pap) 0 0/256px,#fff}
+.room{background:var(--dots) 0 0/9px,var(--lilac)}
+.sgn .board{background:var(--pap) 0 0/256px,var(--c)}
+.flow{background:var(--pap) 0 0/256px,var(--lg)}
+/* the map is a real folded sheet */
+.mapbox{position:relative;border-radius:4px;box-shadow:0 24px 34px -24px rgba(20,50,30,.75),0 2px 0 rgba(0,0,0,.12);background:var(--lg)}
+.mapbox::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,transparent calc(33.3% - 14px),rgba(0,0,0,.13) 33.3%,rgba(255,255,255,.2) calc(33.3% + 1px),transparent calc(33.3% + 16px),transparent calc(66.6% - 16px),rgba(255,255,255,.2) calc(66.6% - 1px),rgba(0,0,0,.13) 66.6%,transparent calc(66.6% + 14px)),
+  linear-gradient(transparent calc(50% - 14px),rgba(0,0,0,.12) 50%,rgba(255,255,255,.18) calc(50% + 1px),transparent calc(50% + 14px)),var(--pap) 0 0/256px}
+.legend li.on .nb{background:var(--akk)}.legend .nb{transition:background .3s}
+.map .stop .hit{fill:transparent}
+/* species: a photo of the example in a sticker */
+.sp{grid-template-columns:84px 1fr}
+.sp .av{width:84px;height:84px}
+.sp .av.ph{background:#fff;padding:5px;box-shadow:0 0 0 1.5px #1E1E1E,0 10px 14px -8px rgba(0,0,0,.45);rotate:-4deg}
+.sp:nth-child(even) .av.ph{rotate:4deg}
+.sp .av.ph img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.town-card .sp,.big-status{grid-template-columns:62px 1fr}.town-card .sp .av,.big-status .av{width:62px;height:62px}
+.cards{gap:28px}
+/* waltz: Vienna on top of the staff */
+.waltz{overflow:hidden}
+.wien{display:block;width:calc(100% + 28px);max-width:none;height:auto;margin:-18px -14px 16px;aspect-ratio:5/2;object-fit:cover;filter:sepia(.35) saturate(.9);clip-path:polygon(0 0,100% 0,100% 90%,88% 96%,74% 89%,60% 97%,47% 90%,33% 97%,19% 90%,8% 96%,0 91%)}
+.staff{height:222px}
+/* the real cat */
+.room{position:relative;overflow:visible}
+.cat{position:absolute;right:14px;top:-92px;width:104px;margin:0;padding:6px 6px 18px;background:var(--pap) 0 0/200px,#fff;box-shadow:0 12px 18px -10px rgba(0,0,0,.5);rotate:6deg;z-index:2}
+.cat img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+#wechsel .lede{margin-bottom:104px}
+/* joy-con: a glossy edge */
+.jl,.jr{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.18);color:#0d1b26}
+.jr{color:#2A0B06}
+@media (max-width:899px){
+  .sw-lilac{padding:18px var(--gut) 20px}
+  .cmp{display:none}
+  .sw-mint{display:contents}
+  .sw-mint .scene{order:1;background:var(--mint);padding:0 22px 2px;max-height:300px}
+  .sw-navy{order:2;padding-top:20px;display:flex;flex-direction:column}
+  .sw-navy h3{margin:0 0 12px}.sw-navy .cta-row{order:1;margin:0 0 14px}.sw-navy p{order:2}
+  .sw-navy .btn{width:100%}
+  .sw-mint .co-list{order:3;background:var(--mint);margin:0;padding:20px var(--gut) 24px}
+  .waltz .btn{width:100%}
+  .outro .cta-row .btn{flex:1 1 44%}
+}
+@media (min-width:900px){
+  .cat{width:168px;top:-150px;right:36px}
+  #wechsel .lede{margin-bottom:40px}
+  .wien{aspect-ratio:9/2}
+  .sp{grid-template-columns:104px 1fr}.sp .av{width:104px;height:104px}
+}
+@media (max-width:899px){.cat{top:-124px}#wechsel .lede{margin-bottom:122px}}
+</style>
 </head>
 <body>
 
@@ -628,11 +703,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
           <span><i class="stb r">!</i>Ошибаются все</span>
         </div>
         <div class="cards">
-          <article class="sp rv"><div class="av"><svg class="ic"><use href="#i-footprints"/></svg><i class="stb g"><svg class="ic"><use href="#i-check"/></svg></i></div><div><p class="stl">Легко</p><h4>durch</h4><p>Через. Насквозь.</p><div class="ex"><span class="de">Wir gehen durch den Park.<small>Идём через парк. Так короче. Не красивее, просто короче.</small></span><button class="say" type="button" data-say="Wir gehen durch den Park." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
-          <article class="sp rv"><div class="av"><svg class="ic"><use href="#i-x"/></svg><i class="stb g"><svg class="ic"><use href="#i-check"/></svg></i></div><div><p class="stl">Легко</p><h4>ohne</h4><p>Без. Часто вообще без артикля.</p><div class="ex"><span class="de">Kaffee ohne Zucker, bitte.<small>Кофе без сахара. Самая полезная фраза в Австрии.</small></span><button class="say" type="button" data-say="Kaffee ohne Zucker, bitte." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
-          <article class="sp rv"><div class="av"><svg class="ic"><use href="#i-shield-alert"/></svg><i class="stb o"><svg class="ic"><use href="#i-play"/></svg></i></div><div><p class="stl">Путают часто</p><h4>gegen</h4><p>Против. А со временем значит «около».</p><div class="ex"><span class="de">Ich bin gegen den Plan. Wir kommen gegen acht.<small>Я против плана. Придём около восьми. (То есть в полдевятого.)</small></span><button class="say" type="button" data-say="Ich bin gegen den Plan. Wir kommen gegen acht." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
-          <article class="sp rv"><div class="av"><svg class="ic"><use href="#i-gift"/></svg><i class="stb o"><svg class="ic"><use href="#i-play"/></svg></i></div><div><p class="stl">Путают часто</p><h4>für</h4><p>Для. Подвох: für zwei Jahre значит «на два года». Не «уже два года». Это seit.</p><div class="ex"><span class="de">Die Blumen sind für meinen Chef.<small>Цветы для шефа. Не спрашивай.</small></span><button class="say" type="button" data-say="Die Blumen sind für meinen Chef." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
-          <article class="sp rv"><div class="av"><svg class="ic"><use href="#i-clock"/></svg><i class="stb o"><svg class="ic"><use href="#i-play"/></svg></i></div><div><p class="stl">Путают часто</p><h4>um</h4><p>Вокруг. А с часами значит «в».</p><div class="ex"><span class="de">Um acht sitzen wir um den Tisch.<small>В восемь сидим вокруг стола. Ужин по-немецки. Минута в минуту.</small></span><button class="say" type="button" data-say="Um acht sitzen wir um den Tisch." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
+          <article class="sp rv"><div class="av ph"><img src="../media/sp-durch.webp" width="200" height="200" alt="" aria-hidden="true" loading="lazy" decoding="async"><i class="stb g"><svg class="ic"><use href="#i-check"/></svg></i></div><div><p class="stl">Легко</p><h4>durch</h4><p>Через. Насквозь.</p><div class="ex"><span class="de">Wir gehen durch den Park.<small>Идём через парк. Так короче. Не красивее, просто короче.</small></span><button class="say" type="button" data-say="Wir gehen durch den Park." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
+          <article class="sp rv"><div class="av ph"><img src="../media/sp-ohne.webp" width="200" height="200" alt="" aria-hidden="true" loading="lazy" decoding="async"><i class="stb g"><svg class="ic"><use href="#i-check"/></svg></i></div><div><p class="stl">Легко</p><h4>ohne</h4><p>Без. Часто вообще без артикля.</p><div class="ex"><span class="de">Kaffee ohne Zucker, bitte.<small>Кофе без сахара. Самая полезная фраза в Австрии.</small></span><button class="say" type="button" data-say="Kaffee ohne Zucker, bitte." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
+          <article class="sp rv"><div class="av ph"><img src="../media/sp-gegen.webp" width="200" height="200" alt="" aria-hidden="true" loading="lazy" decoding="async"><i class="stb o"><svg class="ic"><use href="#i-play"/></svg></i></div><div><p class="stl">Путают часто</p><h4>gegen</h4><p>Против. А со временем значит «около».</p><div class="ex"><span class="de">Ich bin gegen den Plan. Wir kommen gegen acht.<small>Я против плана. Придём около восьми. (То есть в полдевятого.)</small></span><button class="say" type="button" data-say="Ich bin gegen den Plan. Wir kommen gegen acht." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
+          <article class="sp rv"><div class="av ph"><img src="../media/sp-fuer.webp" width="200" height="200" alt="" aria-hidden="true" loading="lazy" decoding="async"><i class="stb o"><svg class="ic"><use href="#i-play"/></svg></i></div><div><p class="stl">Путают часто</p><h4>für</h4><p>Для. Подвох: für zwei Jahre значит «на два года». Не «уже два года». Это seit.</p><div class="ex"><span class="de">Die Blumen sind für meinen Chef.<small>Цветы для шефа. Не спрашивай.</small></span><button class="say" type="button" data-say="Die Blumen sind für meinen Chef." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
+          <article class="sp rv"><div class="av ph"><img src="../media/sp-um.webp" width="200" height="200" alt="" aria-hidden="true" loading="lazy" decoding="async"><i class="stb o"><svg class="ic"><use href="#i-play"/></svg></i></div><div><p class="stl">Путают часто</p><h4>um</h4><p>Вокруг. А с часами значит «в».</p><div class="ex"><span class="de">Um acht sitzen wir um den Tisch.<small>В восемь сидим вокруг стола. Ужин по-немецки. Минута в минуту.</small></span><button class="say" type="button" data-say="Um acht sitzen wir um den Tisch." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
         </div>
       </div>
     </div>
@@ -646,6 +721,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <h2 class="h2">Семь слов <b>под вальс</b></h2>
     <p class="lede">Я живу в Австрии. Тут «Голубой Дунай» Штрауса играет в каждом втором кафе. Под эту мелодию и поётся Dativ: aus, bei, mit, nach, seit, von, zu. Всегда Dativ.</p>
     <div class="waltz" id="waltz">
+      <img class="wien" src="../media/ph-wien.webp" width="900" height="360" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <div class="bar"><p><svg class="ic" style="display:inline;vertical-align:-2px"><use href="#i-music"/></svg> та-да-да-дам, пам-пам · та-да-да-дам, пам-пам</p>
         <button class="btn" type="button" id="sing"><svg class="ic"><use href="#i-play"/></svg> Спеть</button></div>
       <div class="staff" id="staff">
@@ -686,6 +762,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <h2 class="h2">Девять предлогов. <b>Два лица.</b></h2>
     <p class="lede">an, auf, hinter, in, neben, über, unter, vor, zwischen. Они меняют падеж. Правило одно. Где? Значит Dativ. Куда? Значит Akkusativ. Проверь на коте.</p>
     <div class="room" id="room">
+      <figure class="cat" aria-hidden="true"><img src="../media/ph-katze.webp" width="420" height="420" alt="" loading="lazy" decoding="async"></figure>
       <div class="room-top">
         <button class="mbtn" type="button" data-mode="wo" aria-pressed="true">Wo? · где<small>сидит, лежит · Dativ</small></button>
         <button class="mbtn" type="button" data-mode="wohin" aria-pressed="false">Wohin? · куда<small>прыгает, идёт · Akkusativ</small></button>
@@ -722,11 +799,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
           <div><p class="stl">Под угрозой исчезновения</p><h4>Genitiv</h4><p>В разговоре его вытесняет Dativ. Носители говорят wegen dem Wetter. Экзаменатор скажет wegen des Wetters. Учи правильный. Разговорный сам прилипнет.</p></div></div>
         </div>
         <div class="cards">
-          <article class="sp rv"><div class="av"><svg class="ic"><use href="#i-umbrella"/></svg><i class="stb r">!</i></div><div><p class="stl">Ошибаются все</p><h4>wegen</h4><p>Из-за.</p><div class="ex"><span class="de">Wegen des Wetters bleibe ich zu Hause.<small>Из-за погоды сижу дома. Любимое оправдание.</small></span><button class="say" type="button" data-say="Wegen des Wetters bleibe ich zu Hause." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
-          <article class="sp rv"><div class="av"><svg class="ic"><use href="#i-mountain"/></svg><i class="stb r">!</i></div><div><p class="stl">Ошибаются все</p><h4>trotz</h4><p>Несмотря на.</p><div class="ex"><span class="de">Trotz des Regens gehen wir wandern.<small>Несмотря на дождь, идём в горы. Австрийцы гуляют в любую погоду. Проверено.</small></span><button class="say" type="button" data-say="Trotz des Regens gehen wir wandern." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
-          <article class="sp rv"><div class="av"><svg class="ic"><use href="#i-hourglass"/></svg><i class="stb o"><svg class="ic"><use href="#i-play"/></svg></i></div><div><p class="stl">Путают часто</p><h4>während</h4><p>Во время.</p><div class="ex"><span class="de">Während des Kurses schlafe ich nicht.<small>Во время курса я не сплю. Почти.</small></span><button class="say" type="button" data-say="Während des Kurses schlafe ich nicht." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
-          <article class="sp rv"><div class="av"><svg class="ic"><use href="#i-arrow-right-left"/></svg><i class="stb o"><svg class="ic"><use href="#i-play"/></svg></i></div><div><p class="stl">Путают часто</p><h4>statt</h4><p>Вместо.</p><div class="ex"><span class="de">Statt eines Autos kaufe ich ein Fahrrad.<small>Вместо машины покупаю велик. Бюджет студента.</small></span><button class="say" type="button" data-say="Statt eines Autos kaufe ich ein Fahrrad." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
-          <article class="sp rv"><div class="av"><svg class="ic"><use href="#i-calendar-check"/></svg><i class="stb g"><svg class="ic"><use href="#i-check"/></svg></i></div><div><p class="stl">Легко</p><h4>innerhalb</h4><p>В течение. Внутри.</p><div class="ex"><span class="de">Bitte antworten Sie innerhalb einer Woche.<small>Ответьте в течение недели. Любимая фраза любого письма из Magistrat. Срок уже горит.</small></span><button class="say" type="button" data-say="Bitte antworten Sie innerhalb einer Woche." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
+          <article class="sp rv"><div class="av ph"><img src="../media/sp-wegen.webp" width="200" height="200" alt="" aria-hidden="true" loading="lazy" decoding="async"><i class="stb r">!</i></div><div><p class="stl">Ошибаются все</p><h4>wegen</h4><p>Из-за.</p><div class="ex"><span class="de">Wegen des Wetters bleibe ich zu Hause.<small>Из-за погоды сижу дома. Любимое оправдание.</small></span><button class="say" type="button" data-say="Wegen des Wetters bleibe ich zu Hause." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
+          <article class="sp rv"><div class="av ph"><img src="../media/sp-trotz.webp" width="200" height="200" alt="" aria-hidden="true" loading="lazy" decoding="async"><i class="stb r">!</i></div><div><p class="stl">Ошибаются все</p><h4>trotz</h4><p>Несмотря на.</p><div class="ex"><span class="de">Trotz des Regens gehen wir wandern.<small>Несмотря на дождь, идём в горы. Австрийцы гуляют в любую погоду. Проверено.</small></span><button class="say" type="button" data-say="Trotz des Regens gehen wir wandern." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
+          <article class="sp rv"><div class="av ph"><img src="../media/sp-waehrend.webp" width="200" height="200" alt="" aria-hidden="true" loading="lazy" decoding="async"><i class="stb o"><svg class="ic"><use href="#i-play"/></svg></i></div><div><p class="stl">Путают часто</p><h4>während</h4><p>Во время.</p><div class="ex"><span class="de">Während des Kurses schlafe ich nicht.<small>Во время курса я не сплю. Почти.</small></span><button class="say" type="button" data-say="Während des Kurses schlafe ich nicht." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
+          <article class="sp rv"><div class="av ph"><img src="../media/sp-statt.webp" width="200" height="200" alt="" aria-hidden="true" loading="lazy" decoding="async"><i class="stb o"><svg class="ic"><use href="#i-play"/></svg></i></div><div><p class="stl">Путают часто</p><h4>statt</h4><p>Вместо.</p><div class="ex"><span class="de">Statt eines Autos kaufe ich ein Fahrrad.<small>Вместо машины покупаю велик. Бюджет студента.</small></span><button class="say" type="button" data-say="Statt eines Autos kaufe ich ein Fahrrad." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
+          <article class="sp rv"><div class="av ph"><img src="../media/sp-innerhalb.webp" width="200" height="200" alt="" aria-hidden="true" loading="lazy" decoding="async"><i class="stb g"><svg class="ic"><use href="#i-check"/></svg></i></div><div><p class="stl">Легко</p><h4>innerhalb</h4><p>В течение. Внутри.</p><div class="ex"><span class="de">Bitte antworten Sie innerhalb einer Woche.<small>Ответьте в течение недели. Любимая фраза любого письма из Magistrat. Срок уже горит.</small></span><button class="say" type="button" data-say="Bitte antworten Sie innerhalb einer Woche." aria-label="Послушать"><svg class="ic"><use href="#i-volume-2"/></svg></button></div></div></article>
         </div>
       </div>
       <svg class="head-svg" id="headGen" viewBox="0 0 400 420" role="img" aria-label="Голова в профиль с виллой на вершине и слоями wegen, trotz, während, statt, innerhalb"></svg>
@@ -1525,5 +1602,51 @@ function xInit(){
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', xInit); else xInit();
 </script>
 
+<script data-polish>
+(function(){
+  function go(){
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var G=window.gsap, ST=window.ScrollTrigger, MP=window.MotionPathPlugin, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!G||!ST||calm) return;
+
+  /* district = case: the car really drives to the stop you tap, badges light up as it passes */
+  (function(){
+    var svg=$('#mapSvg'), car=svg&&$('#car',svg), rp=svg&&$('#road',svg); if(!car||!rp||!MP) return;
+    var L=rp.getTotalLength(), stops=$$('a.stop',svg), li=$$('#legend li'), at=[], N=320, S=[], i;
+    for(i=0;i<=N;i++){var p=rp.getPointAtLength(L*i/N);S.push([p.x,p.y])}
+    var spots=[[70,70],[300,95],[330,232],[108,250],[78,392],[292,382],[322,522],[120,540]];
+    spots.forEach(function(s,k){var b=1e9,bi=0;S.forEach(function(q,j){var d=(q[0]-s[0])*(q[0]-s[0])+(q[1]-s[1])*(q[1]-s[1]);if(d<b){b=d;bi=j}});at[k]=bi/N});
+    var last=-1, busy=false, free=null;
+    function drive(){ return G.getTweensOf(car).filter(function(t){return t.vars.motionPath})[0] }
+    G.ticker.add(function(){
+      var d=drive(); if(!d||(!d.isActive()&&!busy)) return; var p=d.progress(), k=-1;
+      at.forEach(function(a,j){ if(Math.abs(p-a)<.018) k=j });
+      if(k===last) return; last=k;
+      li.forEach(function(x,j){x.classList.toggle('on',j===k)});
+      if(k>=0) G.fromTo($('.mbadge',stops[k]),{scale:1.45,transformOrigin:'50% 50%'},{scale:1,duration:.7,ease:'elastic.out(1,.4)',overwrite:true});
+    });
+    svg.addEventListener('click',function(e){
+      var a=e.target.closest('a.stop'), d=drive(); if(!a||!d) return; e.preventDefault(); e.stopPropagation();
+      var k=stops.indexOf(a), from=d.progress(), o={p:from}, t=$(a.getAttribute('href'));
+      d.pause(); busy=true; if(free) free.kill();
+      free=G.to(o,{p:at[k],duration:Math.min(1.4,.35+Math.abs(at[k]-from)*2.2),ease:'power2.inOut',onUpdate:function(){d.progress(o.p)},onComplete:function(){ G.delayedCall(.35,function(){busy=false;if(t)t.scrollIntoView({behavior:'smooth'})}) }});
+    },true);
+  })();
+  /* the sheet unfolds */
+  G.fromTo('.mapbox',{clipPath:'inset(0% 33.3% 0% 33.3%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.9,ease:'power3.inOut',clearProps:'clipPath',scrollTrigger:{trigger:'.mapbox',start:'top 78%',once:true}});
+
+  /* wrong island sinks, right one rises */
+  (function(){ var a=$('#fi1 .itag')&&$$('#fi1,#fi3'), b=$('#fi2'); if(!a||!b) return;
+    G.timeline({scrollTrigger:{trigger:'#floatScene',start:'top 45%',once:true}}).to(a.map(function(x){return x.querySelectorAll('.ib,.itree')}),{x:2,duration:.06,yoyo:true,repeat:7,ease:'none'}).to(a,{opacity:.55,duration:.5}).fromTo(b.querySelectorAll('.itag'),{scale:1,transformOrigin:'50% 100%'},{scale:1.18,duration:.5,ease:'back.out(3)'},'<'); })();
+
+  /* stickers are pressed onto the page, Vienna pans, the cat photo swings */
+  $$('.av.ph').forEach(function(p){ G.from(p,{scale:1.7,rotation:18,opacity:0,duration:.5,ease:'power3.in',scrollTrigger:{trigger:p,start:'top 86%',once:true}}) });
+  G.fromTo('.wien',{objectPosition:'50% 20%'},{objectPosition:'50% 75%',ease:'none',scrollTrigger:{trigger:'.wien',start:'top bottom',end:'bottom top',scrub:true}});
+  var c=$('.cat'); if(c) G.fromTo(c,{rotation:-22,y:-30,transformOrigin:'50% 0%'},{rotation:0,y:0,duration:1.5,ease:'elastic.out(1,.4)',scrollTrigger:{trigger:c,start:'top 80%',once:true}});
+  var q=$('#qz'); if(q) q.addEventListener('click',function(e){var b=e.target.closest('.qo button'); if(!b) return; setTimeout(function(){ b.classList.contains('bad')?G.fromTo(b,{x:-8},{x:0,duration:.6,ease:'elastic.out(1.2,.3)'}):b.classList.contains('ok')&&G.fromTo(b,{scale:.92},{scale:1,duration:.5,ease:'back.out(3)'}) },30)});
+  }
+  document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go();
+})();
+</script>
 </body>
 </html>
